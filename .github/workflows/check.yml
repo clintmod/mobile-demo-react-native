@@ -14,4 +14,4 @@ concurrency:
 
 jobs:
   react-native:
-    uses: clintmod/mobile-workflows/.github/workflows/react-native-check.yml@REPLACE_WITH_V3.2.0_COMMIT # v3.2.0
+    uses: clintmod/mobile-workflows/.github/workflows/react-native-check.yml@35f8bbbb679ac57ba5bf9d78231549a1edf270a2 # the react-native branch, until v3.2.0 is out
