@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { BuildInfo, builtAt, isLocal, shortCommit } from './buildInfo';
@@ -7,6 +7,7 @@ import { BuildInfo, builtAt, isLocal, shortCommit } from './buildInfo';
 export function App(info: BuildInfo) {
   return (
     <SafeAreaProvider>
+      <StatusBar barStyle="dark-content" />
       <SafeAreaView style={styles.screen}>
         <Text style={styles.title}>Pipeline Demo</Text>
         <ScrollView>{isLocal(info) ? <Row label="Local build" /> : <PipelineBuild {...info} />}</ScrollView>
