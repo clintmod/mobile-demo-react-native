@@ -1,0 +1,44 @@
+import React from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
+import { BuildInfo, builtAt, isLocal, shortCommit } from './buildInfo';
+
+export function App(info: BuildInfo) {
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.screen}>
+        <Text style={styles.title}>Pipeline Demo</Text>
+        <ScrollView>{isLocal(info) ? <Row label="Local build" /> : <PipelineBuild {...info} />}</ScrollView>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+}
+
+function PipelineBuild(info: BuildInfo) {
+  return (
+    <>
+      <Row label="Version" value={info.version} />
+      <Row label="Build number" value={info.number} />
+      <Row label="Built at" value={builtAt(info).toISOString()} />
+      <Row label="Commit" value={shortCommit(info)} />
+    </>
+  );
+}
+
+function Row({ label, value }: { label: string; value?: string }) {
+  return (
+    <View style={styles.row}>
+      <Text style={styles.label}>{label}</Text>
+      {value !== undefined && <Text style={styles.value}>{value}</Text>}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: '#ffffff' },
+  title: { fontSize: 24, padding: 16, color: '#1a237e' },
+  row: { paddingHorizontal: 16, paddingVertical: 12 },
+  label: { fontSize: 16, color: '#1c1b1f' },
+  value: { fontSize: 14, color: '#49454f' },
+});

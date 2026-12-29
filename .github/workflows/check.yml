@@ -1,0 +1,17 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true # a newer push makes the old run pointless
+
+jobs:
+  react-native:
+    uses: clintmod/mobile-workflows/.github/workflows/react-native-check.yml@REPLACE_WITH_V3.2.0_COMMIT # v3.2.0

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: bundler
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      # React Native's own packages only work together, at matching versions.
+      react-native:
+        patterns: ["react", "react-native", "react-test-renderer", "@react-native/*", "@react-native-community/cli*", "@types/react*"]
+  - package-ecosystem: gradle
+    directory: /android
+    schedule: { interval: weekly }

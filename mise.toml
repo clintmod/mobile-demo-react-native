@@ -1,0 +1,33 @@
+# Tools and tasks for a laptop. `mise install` gets the tools, `mise tasks` lists the tasks.
+
+[tools]
+ruby = "3.4.13" # CI reads this line too
+node = "24.24.0" # and this one
+java = "temurin-17.0.21+9" # same as CI
+
+[tasks.setup]
+description = "Install the gems and JavaScript packages, and on a Mac, React Native's iOS frameworks"
+run = [
+  "bundle install",
+  "npm ci",
+  "if [ \"$(uname)\" = Darwin ]; then npx react-native spm update --yes; fi",
+]
+
+[tasks.check]
+description = "Run what a pull request runs, minus the platform builds and security scans"
+run = [
+  "npm run lint",
+  "npm run typecheck",
+  "npm test",
+  "bundle exec fastlane lanes", # loads the shared lanes, but runs none
+]
+
+[tasks.format]
+description = "Format the JavaScript and TypeScript files"
+run = "npm run format"
+
+[tasks.release]
+description = "Release a version, by tagging main. Usage: mise run release v1.0.0"
+usage = 'arg "<version>" help="Like v1.0.0"'
+confirm = "Tag main and start a release?"
+run = 'scripts/release.sh "$usage_version"'

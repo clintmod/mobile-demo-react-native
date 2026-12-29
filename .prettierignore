@@ -1,0 +1,8 @@
+/.github/
+/android/
+/ios/
+/build/
+/coverage/
+/vendor/
+package-lock.json
+*.md

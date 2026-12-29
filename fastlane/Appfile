@@ -1,0 +1,2 @@
+app_identifier "com.clintmod.mobiledemo.reactnative" # iOS
+package_name "com.clintmod.mobiledemo.reactnative"   # Android
