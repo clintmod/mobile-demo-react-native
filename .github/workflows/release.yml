@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   react-native:
-    uses: clintmod/mobile-workflows/.github/workflows/release.yml@35f8bbbb679ac57ba5bf9d78231549a1edf270a2 # the react-native branch, until v3.2.0 is out
+    uses: clintmod/mobile-workflows/.github/workflows/release.yml@main
     # A template can lower permissions but not raise them, so grant them here.
     permissions:
       contents: write # writes down which build shipped, in a GitHub Release

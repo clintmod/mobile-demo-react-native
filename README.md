@@ -8,6 +8,7 @@ The app shows its own version, build number and commit, so you can trace what's 
 |---|---|
 | [check.yml](.github/workflows/check.yml) | Every pull request, and again on `main` after the merge |
 | [release.yml](.github/workflows/release.yml) | When someone tags `main` with a version, like `v1.0.0` |
+| [test-pipelines.yml](.github/workflows/test-pipelines.yml) | Before a change to the shared pipelines merges. `mise run test-release` in that repo starts it |
 
 What this app keeps for itself: its ID, in `Appfile`, where its certificates live, in `Matchfile`, and the lines in [build.gradle](android/app/build.gradle) that read the version and the signing key. Its [Fastfile](fastlane/Fastfile) is two lines.
 
