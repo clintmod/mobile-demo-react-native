@@ -17,7 +17,7 @@ updates:
     groups:
       # React Native's own packages only work together, at matching versions.
       react-native:
-        patterns: ["react", "react-native", "react-test-renderer", "@react-native/*", "@react-native-community/cli*", "@types/react*"]
+        patterns: ["react", "react-native", "test-renderer", "@react-native/*", "@react-native-community/cli*", "@types/react*"]
   - package-ecosystem: gradle
     directory: /android
     schedule: { interval: weekly }
