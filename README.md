@@ -4,6 +4,8 @@ A tiny React Native app that ships through the same pipelines as [the Flutter on
 
 The app shows its own version, build number and commit, so you can trace what's on the phone back to the code. The native side reads them from the signed app and passes them to the JavaScript, so the screen shows what was really built.
 
+A button copies the version, build number and whole commit, ready to paste into a bug report. It uses [@react-native-clipboard/clipboard](https://github.com/react-native-clipboard/clipboard), which is Objective-C on iOS and Java on Android. So the pipelines have to build and sign someone else's native code, as they would for most real apps.
+
 | File | When it runs |
 |---|---|
 | [check.yml](.github/workflows/check.yml) | Every pull request, and again on `main` after the merge |
@@ -20,6 +22,8 @@ mise run setup     # gems, JavaScript packages, and on a Mac, React Native's iOS
 mise run check     # what a pull request runs: format, lint, types, tests
 npm run ios        # or npm run android
 ```
+
+The tests put the real screen up with [React Native Testing Library](https://github.com/callstack/react-native-testing-library) and check what someone would see. They run in Node, without a phone, so [jest.setup.js](jest.setup.js) stands in for the clipboard's native half. Only the builds show that the native half compiles.
 
 [mise](https://mise.jdx.dev) installs the tools and runs the tasks. Both are in [mise.toml](mise.toml). It can't install Xcode. The version CI uses is in [.xcode-version](.xcode-version).
 
